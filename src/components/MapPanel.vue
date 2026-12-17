@@ -259,7 +259,7 @@ const setImagery = async (newImagery) => {
   }
   // if (import.meta.env.VITE_DEBUG == 'true') console.log('setImagery, newImagery:', newImagery, 'oldLayer:', oldLayer, 'imagerySelected.value:', imagerySelected.value);
   MapStore.imagerySelected = newImagery;
-  await map.addLayer($mapConfig.mapLayers[imagerySelected.value], $mapConfig.mapLayers.pwdLabels.id)
+  await map.addLayer($mapConfig.mapLayers[imagerySelected.value], $mapConfig.mapLayers.imageryLabels.id)
   map.removeLayer(oldLayer);
 }
 
