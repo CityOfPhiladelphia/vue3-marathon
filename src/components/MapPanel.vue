@@ -235,14 +235,16 @@ const toggleImagery = () => {
   // if (import.meta.env.VITE_DEBUG == 'true') console.log('toggleImagery, map.getStyle:', map.getStyle());
   if (!MapStore.imageryOn) {
     MapStore.imageryOn = true;
-    map.removeLayer($mapConfig.mapLayers.pwdBasemap.id)
     map.addLayer($mapConfig.mapLayers[imagerySelected.value], $mapConfig.mapLayers.pwdLabels.id)
     map.addLayer($mapConfig.mapLayers.imageryLabels, $mapConfig.mapLayers.pwdLabels.id)
+    // the basemap labels are drawn for the basemap and look wrong over imagery, which has its own labels
+    map.setLayoutProperty($mapConfig.mapLayers.pwdLabels.id, 'visibility', 'none')
   } else {
     if (import.meta.env.VITE_DEBUG == 'true') console.log('map.getStyle().layers:', map.getStyle().layers);
     MapStore.imageryOn = false;
     map.removeLayer(imagerySelected.value);
     map.removeLayer('imageryLabels');
+    map.setLayoutProperty($mapConfig.mapLayers.pwdLabels.id, 'visibility', 'visible')
     if (!route.params.topic) {
       // map.setStyle($mapConfig['pwdDrawnMapStyle']);
       // if (pwdCoordinates.value.length) {
@@ -259,7 +261,7 @@ const setImagery = async (newImagery) => {
   }
   // if (import.meta.env.VITE_DEBUG == 'true') console.log('setImagery, newImagery:', newImagery, 'oldLayer:', oldLayer, 'imagerySelected.value:', imagerySelected.value);
   MapStore.imagerySelected = newImagery;
-  await map.addLayer($mapConfig.mapLayers[imagerySelected.value], $mapConfig.mapLayers.pwdLabels.id)
+  await map.addLayer($mapConfig.mapLayers[imagerySelected.value], $mapConfig.mapLayers.imageryLabels.id)
   map.removeLayer(oldLayer);
 }
 
