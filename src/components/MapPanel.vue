@@ -235,7 +235,6 @@ const toggleImagery = () => {
   // if (import.meta.env.VITE_DEBUG == 'true') console.log('toggleImagery, map.getStyle:', map.getStyle());
   if (!MapStore.imageryOn) {
     MapStore.imageryOn = true;
-    map.removeLayer($mapConfig.mapLayers.pwdBasemap.id)
     map.addLayer($mapConfig.mapLayers[imagerySelected.value], $mapConfig.mapLayers.pwdLabels.id)
     map.addLayer($mapConfig.mapLayers.imageryLabels, $mapConfig.mapLayers.pwdLabels.id)
     // the basemap labels are drawn for the basemap and look wrong over imagery, which has its own labels
